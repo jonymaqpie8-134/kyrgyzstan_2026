@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ily 2026</title>
+  <style>
+    :root {
+      --bg: #ece9e2;
+      --ink: #222529;
+      --muted: #63676d;
+      --grain-opacity: 0.14;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.55), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 28px 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .scatter {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .scatter .gif {
+      position: fixed;
+      height: auto;
+      border-radius: 4px;
+      opacity: 0.92;
+      box-shadow: 0 8px 20px rgba(20, 24, 30, 0.08);
+    }
+
+    .card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .photo {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: 0 14px 34px rgba(20, 24, 30, 0.14);
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: normal;
+      letter-spacing: 0.03em;
+    }
+
+    p.note {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="scatter" aria-hidden="true">
+    <img class="gif" src="love.gif" alt="">
+    <img class="gif" src="love_bounce.gif" alt="">
+    <img class="gif" src="love_cat.gif" alt="">
+    <img class="gif" src="love_ora.gif" alt="">
+    <img class="gif" src="love_sniff.gif" alt="">
+    <img class="gif" src="love_wiggle.gif" alt="">
+  </div>
+
+  <main class="card">
+    <img class="photo" src="selfina.jpg" alt="My">
+    <h1>I love you 🤍</h1>
+    <p class="note">Štastný a Veselý!</p>
+  </main>
+
+  <script>
+    (() => {
+      const gifs = document.querySelectorAll(".scatter .gif");
+      if (!gifs.length) return;
+
+      const spots = [
+        { top: 10, left: 12, rot: -11, size: 88 },
+        { top: 16, left: 88, rot: 9,   size: 96 },
+        { top: 47, left: 8,  rot: -6,  size: 76 },
+        { top: 55, left: 92, rot: 12,  size: 84 },
+        { top: 85, left: 16, rot: 7,   size: 92 },
+        { top: 88, left: 83, rot: -8,  size: 80 }
+      ];
+
+      for (let i = spots.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [spots[i], spots[j]] = [spots[j], spots[i]];
+      }
+
+      const isMobile = window.innerWidth < 600;
+      const scale = isMobile ? 0.62 : 1;
+
+      gifs.forEach((gif, i) => {
+        const spot = spots[i % spots.length];
+        const jitterTop = (Math.random() - 0.5) * 6;
+        const jitterLeft = (Math.random() - 0.5) * 6;
+        const jitterRot = (Math.random() - 0.5) * 8;
+
+        gif.style.top = `${Math.max(5, Math.min(93, spot.top + jitterTop))}%`;
+        gif.style.left = `${Math.max(5, Math.min(95, spot.left + jitterLeft))}%`;
+        gif.style.width = `${Math.round(spot.size * scale)}px`;
+        gif.style.transform = `translate(-50%, -50%) rotate(${(spot.rot + jitterRot).toFixed(1)}deg)`;
+      });
+    })();
+  </script>
+</body>
+</html>
+
