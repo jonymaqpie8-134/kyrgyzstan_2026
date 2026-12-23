@@ -10,6 +10,8 @@
       --ink: #222529;
       --muted: #63676d;
       --grain-opacity: 0.14;
+      --pink: #e85ca1;
+      --pink-soft: #f084bc;
     }
 
     * {
@@ -91,6 +93,61 @@
       color: var(--muted);
       line-height: 1.5;
     }
+
+    /* Kartička na 2x lístek */
+    .ticket-card {
+      width: 100%;
+      margin-top: 8px;
+      padding: 18px 22px;
+      border: 1.5px dashed rgba(232, 92, 161, 0.65);
+      border-radius: 12px;
+      background: rgba(255, 250, 252, 0.88);
+      box-shadow: 0 10px 26px rgba(20, 24, 30, 0.08);
+      backdrop-filter: blur(2px);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .ticket-tropics {
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+    }
+
+    .ticket-kicker {
+      margin: 0;
+      font-size: 1rem;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: var(--pink-soft);
+    }
+
+    .ticket-title {
+      margin: 4px 0 10px;
+      font-size: clamp(1.35rem, 4.8vw, 1.75rem);
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.95), 0 3px 10px rgba(232, 92, 161, 0.22);
+    }
+
+    .ticket-meta {
+      margin: 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(20, 24, 30, 0.14);
+      font-size: 0.9rem;
+      color: var(--ink);
+      opacity: 0.85;
+    }
   </style>
 </head>
 <body>
@@ -107,6 +164,16 @@
     <img class="photo" src="selfina.jpg" alt="My">
     <h1>I love you 🤍</h1>
     <p class="note">Štastný a Veselý!</p>
+
+    <section class="ticket-card" aria-label="Techtle Mechtle show">
+      <div class="ticket-top">
+        <span>2× lístek · (ne)překvapení</span>
+        <span class="ticket-tropics" aria-hidden="true">🌺🥥</span>
+      </div>
+      <p class="ticket-kicker">travesti show</p>
+      <h2 class="ticket-title">TECHTLE MECHTLE</h2>
+      <p class="ticket-meta">15.6. 2027 · 19:00 · Kalikovský mlýn, Plzeň</p>
+    </section>
   </main>
 
   <script>
